@@ -7,8 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - uses: android-actions/setup-android@v3
-      - run: unzip -o AljouryCenter.zip && cd AljouryCenter && chmod +x gradlew && ./gradlew assembleDebug
+      - run: unzip -o AljouryCenter.zip
+      - run: echo "sdk.dir=$ANDROID_HOME" > AljouryCenter/local.properties
+      - run: cd AljouryCenter && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: AljouryCenter-apk

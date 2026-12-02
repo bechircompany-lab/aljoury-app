@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,8 +11,10 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - run: unzip -o AljouryCenter.zip
       - run: echo "sdk.dir=$ANDROID_HOME" > AljouryCenter/local.properties
-      - run: cd AljouryCenter && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
+      - run: cd AljouryCenter && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cp AljouryCenter/app/build/outputs/apk/debug/app-debug.apk AljouryCenter.apk
+      - uses: softprops/action-gh-release@v2
         with:
-          name: AljouryCenter-apk
-          path: AljouryCenter/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.${{ github.run_number }}
+          name: مركز الجوري v1.${{ github.run_number }}
+          files: AljouryCenter.apk
